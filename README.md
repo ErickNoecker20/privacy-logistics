@@ -1,103 +1,170 @@
 # Privacy Logistics
 
-Decentralized logistics service enabling permissionless access and programmable workflows.
+A decentralized logistics service enabling permissionless access and programmable workflows on the Stacks blockchain.
 
 ## Overview
 
-Privacy Logistics is a blockchain-based platform that revolutionizes supply chain and logistics management through decentralized protocols. The system enables permissionless participation, transparent tracking, and programmable workflow automation while maintaining privacy guarantees for sensitive logistics data.
+Privacy Logistics is a blockchain-based system that provides transparent, decentralized logistics management while preserving user privacy. Built on Clarity smart contracts, this platform enables trustless coordination of logistics operations with programmable workflows and verifiable execution.
 
-## Features
+## Core Features
 
-- **Permissionless Access**: Open participation for logistics providers and consumers
-- **Programmable Workflows**: Smart contract automation for logistics operations
-- **Privacy-Preserving**: Confidential routing and data handling
-- **Decentralized Routing**: On-chain orchestration of logistics interactions
-- **Transparent Tracking**: Immutable audit trail for shipments and deliveries
+- **Decentralized Routing**: Autonomous route planning and optimization without centralized control
+- **Permissionless Access**: Anyone can participate in the logistics network without requiring approval
+- **Programmable Workflows**: Define custom logistics workflows using smart contracts
+- **Privacy-Preserving**: Secure handling of sensitive logistics data on-chain
+- **Transparent Operations**: All logistics activities are recorded and verifiable on the blockchain
+
+## Architecture
+
+The Privacy Logistics system consists of modular smart contracts that work together to provide comprehensive logistics functionality:
+
+### Logistics Router Contract
+
+The core routing and orchestration contract that manages:
+- Route registration and validation
+- Shipment tracking and status updates
+- Carrier assignment and coordination
+- Payment processing and escrow management
+- Dispute resolution mechanisms
 
 ## Smart Contracts
 
-### Logistics Router
-
-The core routing and orchestration contract for logistics interactions. It provides:
-
-- Route planning and optimization
-- Shipment tracking and validation
-- Multi-party coordination
-- Automated settlement logic
-
-## Technology Stack
-
-- **Clarity**: Smart contract language for Stacks blockchain
-- **Clarinet**: Development environment and testing framework
-- **Stacks Blockchain**: Layer-1 blockchain for Bitcoin
+- **logistics-router**: Main contract for routing and orchestration of logistics interactions
 
 ## Getting Started
 
 ### Prerequisites
 
-- Clarinet CLI installed
-- Node.js (v16 or higher)
-- Git
+- [Clarinet](https://github.com/hirosystems/clarinet) - Clarity smart contract development tool
+- Node.js and npm (for testing)
 
 ### Installation
 
+1. Clone this repository:
 ```bash
-# Clone the repository
-git clone <repository-url>
-
-# Navigate to project directory
+git clone https://github.com/ErickNoecker20/privacy-logistics.git
 cd privacy-logistics
+```
 
-# Install dependencies
+2. Install dependencies:
+```bash
 npm install
+```
+
+3. Run contract checks:
+```bash
+clarinet check
 ```
 
 ### Development
 
+1. Create a new contract:
 ```bash
-# Check contracts syntax
-clarinet check
+clarinet contract new <contract-name>
+```
 
-# Run tests
-clarinet test
+2. Test your contracts:
+```bash
+npm test
+```
 
-# Open Clarinet console
+3. Run the development console:
+```bash
 clarinet console
 ```
 
-## Architecture
+## Contract Structure
 
-The Privacy Logistics platform consists of:
+All smart contracts are located in the `contracts/` directory and follow the Clarity language specification. Each contract is designed to be:
 
-1. **Logistics Router**: Central coordination smart contract
-2. **Workflow Engine**: Programmable automation layer
-3. **Privacy Layer**: Confidential data handling
-4. **Settlement System**: Automated payment processing
+- **Self-contained**: No external dependencies or cross-contract calls
+- **Secure**: Following best practices for Clarity development
+- **Efficient**: Optimized for gas consumption
+- **Maintainable**: Clear code structure and documentation
 
-## Use Cases
+## Usage
 
-- Supply chain tracking
-- Package delivery coordination
-- Freight routing optimization
-- Multi-modal transport orchestration
-- Last-mile delivery automation
-- Cross-border logistics management
+### Deploying Contracts
+
+Deploy to devnet for testing:
+```bash
+clarinet integrate
+```
+
+Deploy to testnet or mainnet:
+```bash
+clarinet publish
+```
+
+### Interacting with Contracts
+
+Use the Clarinet console or web interface to interact with deployed contracts. All public functions are documented within the contract code.
+
+## Testing
+
+Run the test suite:
+```bash
+npm test
+```
+
+Run contract syntax checks:
+```bash
+clarinet check
+```
 
 ## Security
 
-- Role-based access control for logistics operations
-- Privacy-preserving computation for sensitive data
-- Immutable tracking records
-- Multi-signature authorization for critical actions
+This project prioritizes security through:
+- Thorough testing of all contract functions
+- Input validation and error handling
+- Protection against common smart contract vulnerabilities
+- Regular security audits
+
+## Use Cases
+
+- **Supply Chain Management**: Track goods from origin to destination
+- **Last-Mile Delivery**: Coordinate local delivery services
+- **International Shipping**: Manage cross-border logistics
+- **Freight Forwarding**: Orchestrate multi-modal transportation
+- **Warehouse Operations**: Coordinate storage and inventory
 
 ## Contributing
 
-Contributions are welcome! Please feel free to submit pull requests or open issues for bugs and feature requests.
+Contributions are welcome! Please follow these guidelines:
+
+1. Fork the repository
+2. Create a feature branch
+3. Make your changes with clear commit messages
+4. Run tests and ensure all checks pass
+5. Submit a pull request
 
 ## License
 
-MIT License
+MIT License - See LICENSE file for details
 
-## Contact
+## Documentation
 
-For questions and support, please open an issue in the repository.
+For more detailed documentation, please refer to:
+- [Clarity Language Reference](https://docs.stacks.co/clarity)
+- [Clarinet Documentation](https://docs.hiro.so/clarinet)
+- [Stacks Blockchain](https://www.stacks.co)
+
+## Support
+
+For questions or support:
+- Open an issue in this repository
+- Join the Stacks community Discord
+- Check the documentation
+
+## Roadmap
+
+- [x] Core logistics router contract
+- [ ] Multi-party escrow system
+- [ ] Privacy-preserving location tracking
+- [ ] Integration with external logistics APIs
+- [ ] Mobile application interface
+- [ ] Analytics and reporting dashboard
+
+## Acknowledgments
+
+Built with Clarity on the Stacks blockchain, enabling Bitcoin-secured smart contracts for decentralized logistics.
